@@ -2,8 +2,8 @@
 # TG-бот для приёма заявок. Настройки — только в этом блоке.
 # ============================================================
 BOT_TOKEN   = "PASTE_TOKEN_FROM_BOTFATHER"   # токен из @BotFather
-ADMIN_ID    = 0                              # ваш Telegram ID (узнать: @userinfobot)
-BRAND       = "MUS"                     # имя студии, показывается в сообщениях бота
+ADMIN_ID    = 5071307168                              # ваш Telegram ID (узнать: @userinfobot)
+BRAND       = "ВАШЕ ИМЯ"                     # имя студии, показывается в сообщениях бота
 # ============================================================
 
 import csv
@@ -65,6 +65,14 @@ async def start(message: Message, state: FSMContext) -> None:
         "<b>Шаг 1 из 4.</b> Как вас зовут?",
         reply_markup=ReplyKeyboardRemove(),
     )
+
+
+@dp.message(Command("id"))
+async def send_id(message: Message) -> None:
+    with open(os.path.join(os.path.dirname(__file__), "ids.csv"), "a", newline="", encoding="utf-8") as f:
+        csv.writer(f).writerow([datetime.datetime.now().isoformat(timespec="seconds"),
+                                message.from_user.id, message.from_user.username])
+    await message.answer(f"Твой Telegram ID: <code>{message.from_user.id}</code>")
 
 
 @dp.message(Command("cancel"))
